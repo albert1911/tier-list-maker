@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Copy-Paste Tier List Maker</title>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2320202b'/%3E%3Cstop offset='100%25' stop-color='%23121217'/%3E%3C/linearGradient%3E%3ClinearGradient id='bd' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23818cf8'/%3E%3Cstop offset='100%25' stop-color='%234f46e5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='16' y='16' width='480' height='480' rx='108' fill='url(%23bg)' stroke='%23323242' stroke-width='6'/%3E%3Crect x='76' y='98' width='84' height='82' rx='16' fill='%23ff7f7f'/%3E%3Crect x='172' y='98' width='264' height='82' rx='16' fill='%23252531'/%3E%3Crect x='188' y='112' width='54' height='54' rx='10' fill='%233a3a4c'/%3E%3Crect x='254' y='112' width='54' height='54' rx='10' fill='%233a3a4c'/%3E%3Crect x='76' y='198' width='84' height='82' rx='16' fill='%23ffbf7f'/%3E%3Crect x='172' y='198' width='264' height='82' rx='16' fill='%23252531'/%3E%3Crect x='188' y='212' width='54' height='54' rx='10' fill='%233a3a4c'/%3E%3Crect x='76' y='298' width='84' height='82' rx='16' fill='%237fff7f'/%3E%3Crect x='172' y='298' width='264' height='82' rx='16' fill='%23252531'/%3E%3Crect x='294' y='286' width='164' height='164' rx='42' fill='url(%23bd)' stroke='%2314141a' stroke-width='14'/%3E%3Crect x='356' y='318' width='40' height='16' rx='5' fill='none' stroke='%23ffffff' stroke-width='9'/%3E%3Cpath d='M356 328 H348 A12 12 0 0 0 336 340 V408 A12 12 0 0 0 348 420 H404 A12 12 0 0 0 416 408 V340 A12 12 0 0 0 404 328 H396' fill='none' stroke='%23ffffff' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='363' cy='364' r='6' fill='%23ffffff'/%3E%3Cpath d='M350 402 L369 381 L381 392 L391 378 L403 402 Z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #121217;
+      --surface: #1b1b22;
+      --surface-2: #24242e;
+      --border: #32323f;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --danger: #ef4444;
+      --item-size: 92px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 64px;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .app {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* Lucide SVG Sizing */
+    .lucide {
+      width: 15px;
+      height: 15px;
+      stroke-width: 2;
+      flex-shrink: 0;
+    }
+
+    /* Header & Toolbar */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .title-input {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text);
+      font-size: 1.65rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 8px;
+      min-width: 240px;
+      flex: 1;
+      max-width: 480px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .title-input:hover,
+    .title-input:focus {
+      outline: none;
+      background: var(--surface);
+      border-color: var(--border);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+
+    .btn:hover {
+      background: #2d2d39;
+      border-color: #464658;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-danger {
+      color: #fca5a5;
+    }
+
+    .btn-danger:hover {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: rgba(239, 68, 68, 0.4);
+    }
+
+    /* Controls Bar */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+    }
+
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .control-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+    }
+
+    .control-label select,
+    .control-label input[type="range"] {
+      accent-color: var(--accent);
+    }
+
+    .control-label select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .paste-hint-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(99, 102, 241, 0.14);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      color: #c7d2fe;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+
+    kbd {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+      color: var(--text);
+    }
+
+    /* Tier Board */
+    .tier-board {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .tier-row {
+      display: flex;
+      min-height: calc(var(--item-size) + 16px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
+    }
+
+    .tier-row:last-child {
+      border-bottom: none;
+    }
+
+    .tier-row.is-paste-target {
+      box-shadow: inset 0 0 0 2px var(--accent);
+    }
+
+    .tier-label-cell {
+      width: 112px;
+      min-width: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      position: relative;
+      user-select: none;
+    }
+
+    .tier-label-input {
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.05rem;
+      font-family: inherit;
+      resize: none;
+      overflow: hidden;
+      border-radius: 6px;
+      padding: 4px;
+    }
+
+    .tier-label-input:focus {
+      outline: none;
+      background: rgba(0, 0, 0, 0.15);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .tier-items {
+      flex: 1;
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      gap: 8px;
+      padding: 8px 42px 8px 8px;
+      min-height: calc(var(--item-size) + 16px);
+      background: var(--surface);
+      transition: background 0.15s;
+    }
+
+    .tier-items.drag-over,
+    .pool-items.drag-over {
+      background: rgba(99, 102, 241, 0.12);
+    }
+
+    /* Target button inside right side of tier-items */
+    .tier-items .tier-target-btn {
+      position: absolute;
+      right: 8px;
+      top: 8px;
+      z-index: 2;
+      background: var(--surface-2);
+      border-color: var(--border);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s, background 0.12s, color 0.12s, border-color 0.12s;
+    }
+
+    .tier-row:hover .tier-items .tier-target-btn,
+    .tier-items .tier-target-btn.active-target,
+    .tier-items .tier-target-btn:focus-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .tier-items .tier-target-btn.active-target {
+      background: rgba(99, 102, 241, 0.35);
+      color: #e0e7ff;
+      border-color: var(--accent);
+    }
+
+    .tier-items .tier-target-btn.active-target:hover {
+      background: rgba(99, 102, 241, 0.5);
+      color: #ffffff;
+      border-color: #818cf8;
+    }
+
+    /* Right-side Tier Actions: vertical stack + optional color button alone on the right */
+    .tier-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px;
+      background: #17171d;
+      border-left: 1px solid var(--border);
+    }
+
+    .tier-actions-stack {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .icon-btn {
+      width: 28px;
+      height: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.12s, color 0.12s, border-color 0.12s;
+    }
+
+    .icon-btn:hover:not(:disabled) {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .icon-btn:disabled {
+      opacity: 0.28;
+      cursor: default;
+    }
+
+    .icon-btn.color-btn {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--border);
+    }
+
+    .icon-btn.color-btn.is-open,
+    .icon-btn.color-btn.is-open:hover {
+      border-color: var(--accent);
+      background: rgba(99, 102, 241, 0.25);
+      color: #ffffff;
+    }
+
+    .icon-btn.delete:hover {
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.15);
+      border-color: rgba(239, 68, 68, 0.3);
+    }
+
+    /* Floating Color Template Popover */
+    .color-popover {
+      position: fixed;
+      z-index: 9500;
+      width: 224px;
+      background: #20202a;
+      border: 1px solid #3c3c4c;
+      border-radius: 10px;
+      padding: 10px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+      display: none;
+    }
+
+    .color-popover.open {
+      display: block;
+      animation: popIn 0.12s ease-out;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: scale(0.96);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .color-popover-title {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .swatch-btn {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 6px;
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.1s, border-color 0.1s;
+    }
+
+    .swatch-btn:hover {
+      transform: scale(1.1);
+      border-color: #fff;
+    }
+
+    .swatch-btn.selected {
+      border-color: #fff;
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    .custom-color-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text);
+    }
+
+    .custom-color-row input[type="color"] {
+      width: 44px;
+      height: 26px;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    /* Tier Item */
+    .tier-item {
+      width: var(--item-size);
+      height: var(--item-size);
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+      background: #101014;
+      border: 1px solid var(--border);
+      cursor: grab;
+      user-select: none;
+      flex-shrink: 0;
+      transition: transform 0.12s, box-shadow 0.12s, opacity 0.12s;
+    }
+
+    .tier-item:active {
+      cursor: grabbing;
+    }
+
+    .tier-item.dragging {
+      opacity: 0.35;
+      transform: scale(0.96);
+    }
+
+    .tier-item.drop-before {
+      box-shadow: -3px 0 0 0 var(--accent);
+    }
+
+    .tier-item.drop-after {
+      box-shadow: 3px 0 0 0 var(--accent);
+    }
+
+    .tier-item img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+      object-fit: cover;
+    }
+
+    .tier-item.fit-contain img {
+      object-fit: contain;
+      padding: 2px;
+    }
+
+    .item-delete {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(0, 0, 0, 0.72);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      opacity: 0;
+      transition: opacity 0.12s, background 0.12s;
+    }
+
+    .item-delete .lucide {
+      width: 12px;
+      height: 12px;
+    }
+
+    .tier-item:hover .item-delete {
+      opacity: 1;
+    }
+
+    .item-delete:hover {
+      background: var(--danger);
+    }
+
+    /* Pool Area */
+    .pool-section {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .pool-section.is-paste-target {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .pool-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pool-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pool-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pool-items {
+      min-height: 140px;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      gap: 8px;
+      position: relative;
+      transition: background 0.15s;
+    }
+
+    .pool-empty-state {
+      width: 100%;
+      min-height: 116px;
+      border: 2px dashed var(--border);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      color: var(--muted);
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .pool-empty-state strong {
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 9999;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: #23232e;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      animation: toastIn 0.18s ease-out;
+    }
+
+    .toast.error {
+      border-left-color: var(--danger);
+    }
+
+    @keyframes toastIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .tier-label-cell {
+        width: 78px;
+        min-width: 78px;
+      }
+
+      .tier-actions {
+        padding: 4px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <header class="header">
+      <input id="boardTitle" class="title-input" type="text" value="My Tier List" aria-label="Tier List Title" />
+      <div class="toolbar">
+        <button id="addTierBtn" class="btn">
+          <i data-lucide="plus"></i>
+          <span>Add Tier</span>
+        </button>
+        <button id="pasteClipboardBtn" class="btn" title="Paste image from clipboard">
+          <i data-lucide="clipboard-paste"></i>
+          <span>Paste Image</span>
+        </button>
+        <button id="copyImageBtn" class="btn">
+          <i data-lucide="copy"></i>
+          <span>Copy PNG</span>
+        </button>
+        <button id="downloadPngBtn" class="btn btn-primary">
+          <i data-lucide="download"></i>
+          <span>Download PNG</span>
+        </button>
+        <button id="resetBtn" class="btn btn-danger">
+          <i data-lucide="rotate-ccw"></i>
+          <span>Reset</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="controls-bar">
+      <div class="control-group">
+        <label class="control-label">
+          Color Template:
+          <select id="colorTemplateSelect">
+            <option value="classic">Classic (Default)</option>
+            <option value="vibrant">Vibrant</option>
+            <option value="pastel">Pastel</option>
+            <option value="sunset">Sunset</option>
+            <option value="ocean">Ocean</option>
+            <option value="monochrome">Monochrome</option>
+            <option value="custom">Custom</option>
+          </select>
+        </label>
+        <label class="control-label">
+          Image Fit:
+          <select id="imageFitSelect">
+            <option value="cover">Square (Crop)</option>
+            <option value="contain">Full Image (Fit)</option>
+          </select>
+        </label>
+        <label class="control-label">
+          Size:
+          <input id="itemSizeRange" type="range" min="64" max="140" value="92" />
+          <span id="itemSizeValue">92px</span>
+        </label>
+      </div>
+      <div class="paste-hint-pill">
+        Press <kbd>Ctrl</kbd>+<kbd>V</kbd> / <kbd>⌘</kbd>+<kbd>V</kbd> anywhere to paste images
+      </div>
+    </div>
+
+    <main id="tierBoard" class="tier-board"></main>
+
+    <section id="poolSection" class="pool-section">
+      <div class="pool-header">
+        <div class="pool-title">
+          <span>Unranked Image Pool</span>
+          <span id="poolCount" style="color: var(--muted); font-weight: 400; font-size: 0.85rem;">(0)</span>
+        </div>
+        <div class="pool-actions">
+          <button id="poolTargetBtn" class="btn" style="padding: 5px 10px; font-size: 0.8rem;">
+            <i data-lucide="crosshair"></i>
+            <span id="poolTargetLabel">Paste Target: Active</span>
+          </button>
+          <button id="browseFilesBtn" class="btn" style="padding: 5px 10px; font-size: 0.8rem;">
+            <i data-lucide="folder-open"></i>
+            <span>Browse Files</span>
+          </button>
+          <button id="clearPoolBtn" class="btn btn-danger" style="padding: 5px 10px; font-size: 0.8rem;">
+            <i data-lucide="trash-2"></i>
+            <span>Clear Pool</span>
+          </button>
+          <input id="fileInput" type="file" accept="image/*" multiple hidden />
+        </div>
+      </div>
+      <div id="poolItems" class="pool-items"></div>
+    </section>
+  </div>
+
+  <!-- Shared Recommended Color Picker Popover -->
+  <div id="colorPopover" class="color-popover" role="dialog" aria-label="Tier Color Templates">
+    <div class="color-popover-title">Recommended Colors</div>
+    <div id="swatchGrid" class="swatch-grid"></div>
+    <label class="custom-color-row">
+      <span>Custom Color</span>
+      <input id="customColorInput" type="color" value="#ff7f7f" />
+    </label>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = "copypaste_tierlist_v1";
+
+      const COLOR_TEMPLATES = {
+        classic: ["#ff7f7f", "#ffbf7f", "#ffff7f", "#7fff7f", "#7fbfff", "#bf7fff", "#ff7fbf"],
+        vibrant: ["#ef4444", "#f97316", "#eab308", "#22c55e", "#06b6d4", "#6366f1", "#ec4899"],
+        pastel: ["#fda4af", "#fdba74", "#fde047", "#86efac", "#93c5fd", "#c4b5fd", "#f9a8d4"],
+        sunset: ["#be123c", "#e11d48", "#f97316", "#f59e0b", "#fbbf24", "#fcd34d", "#fef08a"],
+        ocean: ["#1e3a8a", "#1d4ed8", "#0284c7", "#0891b2", "#0d9488", "#10b981", "#6ee7b7"],
+        monochrome: ["#f4f4f5", "#d4d4d8", "#a1a1aa", "#71717a", "#52525b", "#3f3f46", "#27272a"],
+      };
+
+      const RECOMMENDED_SWATCHES = [
+        "#ff7f7f", "#ffbf7f", "#ffdf7f", "#ffff7f", "#bfff7f", "#7fff7f",
+        "#7fffff", "#7fbfff", "#7f7fff", "#bf7fff", "#ff7fbf", "#ef4444",
+        "#f97316", "#eab308", "#22c55e", "#06b6d4", "#6366f1", "#71717a",
+      ];
+
+      const DEFAULT_TIERS = [
+        {id: "tier-s", label: "S", color: "#ff7f7f", items: []},
+        {id: "tier-a", label: "A", color: "#ffbf7f", items: []},
+        {id: "tier-b", label: "B", color: "#ffff7f", items: []},
+        {id: "tier-c", label: "C", color: "#7fff7f", items: []},
+        {id: "tier-d", label: "D", color: "#7fbfff", items: []},
+      ];
+
+      let state = loadState();
+      let draggedItemId = null;
+      let activeColorTierId = null;
+
+      // DOM elements
+      const boardTitleEl = document.getElementById("boardTitle");
+      const tierBoardEl = document.getElementById("tierBoard");
+      const poolSectionEl = document.getElementById("poolSection");
+      const poolItemsEl = document.getElementById("poolItems");
+      const poolCountEl = document.getElementById("poolCount");
+      const poolTargetBtn = document.getElementById("poolTargetBtn");
+      const poolTargetLabel = document.getElementById("poolTargetLabel");
+      const colorTemplateSelect = document.getElementById("colorTemplateSelect");
+      const imageFitSelect = document.getElementById("imageFitSelect");
+      const itemSizeRange = document.getElementById("itemSizeRange");
+      const itemSizeValue = document.getElementById("itemSizeValue");
+      const fileInput = document.getElementById("fileInput");
+      const toastContainer = document.getElementById("toastContainer");
+
+      // Color popover elements
+      const colorPopoverEl = document.getElementById("colorPopover");
+      const swatchGridEl = document.getElementById("swatchGrid");
+      const customColorInput = document.getElementById("customColorInput");
+
+      function refreshIcons() {
+        if (window.lucide && typeof window.lucide.createIcons === "function") {
+          window.lucide.createIcons();
+        }
+      }
+
+      function createLucideIcon(name) {
+        const i = document.createElement("i");
+        i.setAttribute("data-lucide", name);
+        return i;
+      }
+
+      function uid(prefix = "id") {
+        return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+      }
+
+      function cloneDefaults() {
+        return {
+          title: "My Tier List",
+          colorTemplate: "classic",
+          imageFit: "cover",
+          itemSize: 92,
+          pasteTargetId: "pool",
+          tiers: DEFAULT_TIERS.map((t) => ({...t, items: []})),
+          pool: [],
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return cloneDefaults();
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed.tiers) || !Array.isArray(parsed.pool)) {
+            return cloneDefaults();
+          }
+          return {
+            title: parsed.title || "My Tier List",
+            colorTemplate: parsed.colorTemplate || "classic",
+            imageFit: parsed.imageFit === "contain" ? "contain" : "cover",
+            itemSize: Number(parsed.itemSize) || 92,
+            pasteTargetId: parsed.pasteTargetId || "pool",
+            tiers: parsed.tiers,
+            pool: parsed.pool,
+          };
+        } catch {
+          return cloneDefaults();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch {
+          // Storage full - keep working in memory
+        }
+      }
+
+      function showToast(message, isError = false) {
+        const el = document.createElement("div");
+        el.className = `toast${isError ? " error" : ""}`;
+        el.textContent = message;
+        toastContainer.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = "0";
+          el.style.transition = "opacity 0.2s";
+          setTimeout(() => el.remove(), 220);
+        }, 2400);
+      }
+
+      function getContrastColor(hex) {
+        const clean = hex.replace("#", "");
+        const r = parseInt(clean.slice(0, 2), 16) || 255;
+        const g = parseInt(clean.slice(2, 4), 16) || 255;
+        const b = parseInt(clean.slice(4, 6), 16) || 255;
+        const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+        return lum > 145 ? "#141418" : "#ffffff";
+      }
+
+      function findContainerById(containerId) {
+        if (containerId === "pool") return state.pool;
+        const tier = state.tiers.find((t) => t.id === containerId);
+        return tier ? tier.items : state.pool;
+      }
+
+      function getTargetName(targetId) {
+        if (targetId === "pool") return "Image Pool";
+        const tier = state.tiers.find((t) => t.id === targetId);
+        return tier ? `Tier "${tier.label || "Untitled"}"` : "Image Pool";
+      }
+
+      function removeItemFromAll(itemId) {
+        let removed = null;
+        const poolIdx = state.pool.findIndex((i) => i.id === itemId);
+        if (poolIdx !== -1) {
+          removed = state.pool.splice(poolIdx, 1)[0];
+        } else {
+          for (const tier of state.tiers) {
+            const idx = tier.items.findIndex((i) => i.id === itemId);
+            if (idx !== -1) {
+              removed = tier.items.splice(idx, 1)[0];
+              break;
+            }
+          }
+        }
+        return removed;
+      }
+
+      function moveItem(itemId, targetContainerId, insertIndex = null) {
+        const item = removeItemFromAll(itemId);
+        if (!item) return;
+        const targetArr = findContainerById(targetContainerId);
+        if (insertIndex === null || insertIndex < 0 || insertIndex > targetArr.length) {
+          targetArr.push(item);
+        } else {
+          targetArr.splice(insertIndex, 0, item);
+        }
+        saveState();
+        render();
+      }
+
+      // Color Popover Management
+      function applyColorToTier(tierId, hexColor) {
+        const tier = state.tiers.find((t) => t.id === tierId);
+        if (!tier) return;
+        tier.color = hexColor.toLowerCase();
+        saveState();
+
+        const rowEl = tierBoardEl.querySelector(`[data-tier-id="${tierId}"]`);
+        if (rowEl) {
+          const labelCell = rowEl.querySelector(".tier-label-cell");
+          const labelInput = rowEl.querySelector(".tier-label-input");
+          const colorBtn = rowEl.querySelector(".color-btn");
+          labelCell.style.background = tier.color;
+          labelInput.style.color = getContrastColor(tier.color);
+          if (colorBtn) {
+            colorBtn.style.boxShadow = `inset 0 -2px 0 ${tier.color}`;
+          }
+        }
+        customColorInput.value = tier.color;
+        renderSwatches(tier.color);
+      }
+
+      function renderSwatches(currentColor) {
+        swatchGridEl.innerHTML = "";
+        const normalized = (currentColor || "").toLowerCase();
+        RECOMMENDED_SWATCHES.forEach((hex) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `swatch-btn${hex.toLowerCase() === normalized ? " selected" : ""}`;
+          btn.style.background = hex;
+          btn.title = hex;
+          btn.addEventListener("click", () => {
+            if (!activeColorTierId) return;
+            applyColorToTier(activeColorTierId, hex);
+            closeColorPopover();
+          });
+          swatchGridEl.appendChild(btn);
+        });
+      }
+
+      function openColorPopover(tierId, triggerEl) {
+        if (state.colorTemplate !== "custom") return;
+        if (activeColorTierId === tierId && colorPopoverEl.classList.contains("open")) {
+          closeColorPopover();
+          return;
+        }
+        const tier = state.tiers.find((t) => t.id === tierId);
+        if (!tier) return;
+
+        activeColorTierId = tierId;
+        customColorInput.value = tier.color;
+        renderSwatches(tier.color);
+
+        document.querySelectorAll(".color-btn.is-open").forEach((el) => el.classList.remove("is-open"));
+        triggerEl.classList.add("is-open");
+
+        colorPopoverEl.classList.add("open");
+        const rect = triggerEl.getBoundingClientRect();
+        const popW = colorPopoverEl.offsetWidth || 224;
+        const popH = colorPopoverEl.offsetHeight || 190;
+
+        let left = rect.left - popW - 8;
+        if (left < 12) {
+          left = Math.min(window.innerWidth - popW - 12, rect.right + 8);
+        }
+        let top = rect.top + rect.height / 2 - popH / 2;
+        top = Math.max(12, Math.min(top, window.innerHeight - popH - 12));
+
+        colorPopoverEl.style.left = `${left}px`;
+        colorPopoverEl.style.top = `${top}px`;
+      }
+
+      function closeColorPopover() {
+        activeColorTierId = null;
+        colorPopoverEl.classList.remove("open");
+        document.querySelectorAll(".color-btn.is-open").forEach((el) => el.classList.remove("is-open"));
+      }
+
+      customColorInput.addEventListener("input", () => {
+        if (!activeColorTierId) return;
+        applyColorToTier(activeColorTierId, customColorInput.value);
+      });
+
+      document.addEventListener("mousedown", (e) => {
+        if (!colorPopoverEl.classList.contains("open")) return;
+        if (colorPopoverEl.contains(e.target) || e.target.closest(".color-btn")) return;
+        closeColorPopover();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && colorPopoverEl.classList.contains("open")) {
+          closeColorPopover();
+        }
+      });
+
+      // Optimize pasted/uploaded image
+      function blobToOptimizedDataUrl(blob) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error("Failed to read image"));
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error("Invalid image data"));
+            img.onload = () => {
+              const MAX_DIM = 360;
+              let {width, height} = img;
+              if (width > MAX_DIM || height > MAX_DIM) {
+                const scale = Math.min(MAX_DIM / width, MAX_DIM / height);
+                width = Math.round(width * scale);
+                height = Math.round(height * scale);
+              }
+              const canvas = document.createElement("canvas");
+              canvas.width = width;
+              canvas.height = height;
+              const ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, width, height);
+              const webp = canvas.toDataURL("image/webp", 0.9);
+              resolve(webp.startsWith("data:image/webp") ? webp : canvas.toDataURL("image/png"));
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(blob);
+        });
+      }
+
+      async function addImageBlob(blob, targetId = state.pasteTargetId) {
+        try {
+          const dataUrl = await blobToOptimizedDataUrl(blob);
+          const target = findContainerById(targetId);
+          target.push({id: uid("img"), src: dataUrl});
+          saveState();
+          render();
+          return true;
+        } catch {
+          return false;
+        }
+      }
+
+      async function addImageFromUrl(url, targetId = state.pasteTargetId) {
+        try {
+          const res = await fetch(url);
+          if (res.ok) {
+            const blob = await res.blob();
+            if (blob.type.startsWith("image/")) {
+              const ok = await addImageBlob(blob, targetId);
+              if (ok) return true;
+            }
+          }
+        } catch {
+          // CORS blocked fetch; fallback to direct URL
+        }
+
+        return new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => {
+            const target = findContainerById(targetId);
+            target.push({id: uid("img"), src: url});
+            saveState();
+            render();
+            showToast("Added image URL (tip: use 'Copy Image' for guaranteed PNG export)");
+            resolve(true);
+          };
+          img.onerror = () => resolve(false);
+          img.src = url;
+        });
+      }
+
+      function extractImageUrlFromClipboard(clipboardData) {
+        const html = clipboardData.getData("text/html");
+        if (html) {
+          const doc = new DOMParser().parseFromString(html, "text/html");
+          const img = doc.querySelector("img");
+          if (img && img.src) return img.src;
+        }
+        const text = (clipboardData.getData("text/plain") || "").trim();
+        if (
+          /^data:image\//i.test(text) ||
+          /^https?:\/\/\S+\.(png|jpe?g|gif|webp|bmp|svg)(\?\S*)?$/i.test(text)
+        ) {
+          return text;
+        }
+        return null;
+      }
+
+      // Global Ctrl+V / Cmd+V Paste Handler
+      document.addEventListener("paste", async (e) => {
+        const active = document.activeElement;
+        const isEditingText =
+          active &&
+          ((active.tagName === "INPUT" &&
+            !["range", "color", "button", "checkbox"].includes(active.type)) ||
+            active.tagName === "TEXTAREA" ||
+            active.isContentEditable);
+
+        const items = Array.from(e.clipboardData?.items || []);
+        const imageItems = items.filter((item) => item.type.startsWith("image/"));
+
+        if (isEditingText && imageItems.length === 0) {
+          return;
+        }
+
+        let addedCount = 0;
+
+        if (imageItems.length > 0) {
+          e.preventDefault();
+          for (const item of imageItems) {
+            const file = item.getAsFile();
+            if (file && (await addImageBlob(file, state.pasteTargetId))) {
+              addedCount++;
+            }
+          }
+          if (addedCount > 0) {
+            showToast(`Pasted ${addedCount} image${addedCount > 1 ? "s" : ""} into ${getTargetName(state.pasteTargetId)}`);
+          }
+          return;
+        }
+
+        if (!isEditingText && e.clipboardData) {
+          const url = extractImageUrlFromClipboard(e.clipboardData);
+          if (url) {
+            e.preventDefault();
+            const ok = await addImageFromUrl(url, state.pasteTargetId);
+            if (!ok) {
+              showToast("Could not load image from pasted URL.", true);
+            }
+            return;
+          }
+        }
+      });
+
+      // Clipboard API Button
+      document.getElementById("pasteClipboardBtn").addEventListener("click", async () => {
+        if (!navigator.clipboard || !navigator.clipboard.read) {
+          showToast("Just press Ctrl+V (or Cmd+V) anywhere on the page to paste!");
+          return;
+        }
+        try {
+          const clipItems = await navigator.clipboard.read();
+          let count = 0;
+          for (const clipItem of clipItems) {
+            const imgType = clipItem.types.find((t) => t.startsWith("image/"));
+            if (imgType) {
+              const blob = await clipItem.getType(imgType);
+              if (await addImageBlob(blob, state.pasteTargetId)) count++;
+            }
+          }
+          if (count > 0) {
+            showToast(`Pasted ${count} image${count > 1 ? "s" : ""} into ${getTargetName(state.pasteTargetId)}`);
+          } else {
+            showToast("No image found in clipboard. Try copying an image first!", true);
+          }
+        } catch {
+          showToast("Press Ctrl+V (or Cmd+V) anywhere on the page to paste!");
+        }
+      });
+
+      // Drag & Drop helpers
+      function clearDropIndicators() {
+        document.querySelectorAll(".drop-before, .drop-after, .drag-over").forEach((el) => {
+          el.classList.remove("drop-before", "drop-after", "drag-over");
+        });
+      }
+
+      function createItemElement(item, containerId, index) {
+        const div = document.createElement("div");
+        div.className = `tier-item ${state.imageFit === "contain" ? "fit-contain" : ""}`;
+        div.draggable = true;
+        div.dataset.itemId = item.id;
+        div.dataset.containerId = containerId;
+        div.dataset.index = index;
+
+        const img = document.createElement("img");
+        img.src = item.src;
+        img.alt = "Tier item";
+        div.appendChild(img);
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "item-delete";
+        delBtn.type = "button";
+        delBtn.title = "Remove image";
+        delBtn.appendChild(createLucideIcon("x"));
+        delBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          removeItemFromAll(item.id);
+          saveState();
+          render();
+        });
+        div.appendChild(delBtn);
+
+        div.addEventListener("dragstart", (e) => {
+          draggedItemId = item.id;
+          div.classList.add("dragging");
+          e.dataTransfer.effectAllowed = "move";
+          e.dataTransfer.setData("text/plain", item.id);
+        });
+
+        div.addEventListener("dragend", () => {
+          draggedItemId = null;
+          div.classList.remove("dragging");
+          clearDropIndicators();
+        });
+
+        div.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          if (!draggedItemId || draggedItemId === item.id) return;
+          e.stopPropagation();
+          clearDropIndicators();
+          const rect = div.getBoundingClientRect();
+          const isBefore = e.clientX < rect.left + rect.width / 2;
+          div.classList.add(isBefore ? "drop-before" : "drop-after");
+        });
+
+        div.addEventListener("drop", async (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          clearDropIndicators();
+
+          if (e.dataTransfer.files && e.dataTransfer.files.length > 0 && !draggedItemId) {
+            await handleDroppedFiles(e.dataTransfer.files, containerId);
+            return;
+          }
+
+          if (!draggedItemId || draggedItemId === item.id) return;
+          const rect = div.getBoundingClientRect();
+          const isBefore = e.clientX < rect.left + rect.width / 2;
+          const arr = findContainerById(containerId);
+          const currentTargetIdx = arr.findIndex((x) => x.id === item.id);
+          const oldIdx = arr.findIndex((x) => x.id === draggedItemId);
+          let insertIdx = isBefore ? currentTargetIdx : currentTargetIdx + 1;
+          if (oldIdx !== -1 && oldIdx < insertIdx) {
+            insertIdx -= 1;
+          }
+          moveItem(draggedItemId, containerId, insertIdx);
+        });
+
+        return div;
+      }
+
+      async function handleDroppedFiles(fileList, targetContainerId) {
+        const files = Array.from(fileList).filter((f) => f.type.startsWith("image/"));
+        let added = 0;
+        for (const file of files) {
+          if (await addImageBlob(file, targetContainerId)) added++;
+        }
+        if (added > 0) {
+          showToast(`Added ${added} image${added > 1 ? "s" : ""} to ${getTargetName(targetContainerId)}`);
+        }
+      }
+
+      function attachDropZone(zoneEl, containerId) {
+        zoneEl.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          zoneEl.classList.add("drag-over");
+        });
+
+        zoneEl.addEventListener("dragleave", (e) => {
+          if (!zoneEl.contains(e.relatedTarget)) {
+            zoneEl.classList.remove("drag-over");
+          }
+        });
+
+        zoneEl.addEventListener("drop", async (e) => {
+          e.preventDefault();
+          clearDropIndicators();
+
+          if (e.dataTransfer.files && e.dataTransfer.files.length > 0 && !draggedItemId) {
+            await handleDroppedFiles(e.dataTransfer.files, containerId);
+            return;
+          }
+
+          if (draggedItemId) {
+            moveItem(draggedItemId, containerId, null);
+          }
+        });
+      }
+
+      function render() {
+        closeColorPopover();
+        document.documentElement.style.setProperty("--item-size", `${state.itemSize}px`);
+        boardTitleEl.value = state.title;
+
+        const isCustomTemplate = state.colorTemplate === "custom";
+        colorTemplateSelect.value = COLOR_TEMPLATES[state.colorTemplate] ? state.colorTemplate : "custom";
+        imageFitSelect.value = state.imageFit;
+        itemSizeRange.value = state.itemSize;
+        itemSizeValue.textContent = `${state.itemSize}px`;
+
+        if (state.pasteTargetId !== "pool" && !state.tiers.some((t) => t.id === state.pasteTargetId)) {
+          state.pasteTargetId = "pool";
+        }
+
+        // Render Tiers
+        tierBoardEl.innerHTML = "";
+        state.tiers.forEach((tier, tierIdx) => {
+          const isTarget = state.pasteTargetId === tier.id;
+          const row = document.createElement("div");
+          row.className = `tier-row${isTarget ? " is-paste-target" : ""}`;
+          row.dataset.tierId = tier.id;
+
+          // Label Cell
+          const labelCell = document.createElement("div");
+          labelCell.className = "tier-label-cell";
+          labelCell.style.background = tier.color;
+
+          const labelInput = document.createElement("textarea");
+          labelInput.className = "tier-label-input";
+          labelInput.rows = 1;
+          labelInput.value = tier.label;
+          labelInput.style.color = getContrastColor(tier.color);
+          labelInput.setAttribute("aria-label", `Tier ${tier.label} name`);
+
+          const autoResizeTextarea = () => {
+            labelInput.style.height = "auto";
+            labelInput.style.height = `${Math.min(labelInput.scrollHeight, 84)}px`;
+          };
+          setTimeout(autoResizeTextarea, 0);
+
+          labelInput.addEventListener("input", () => {
+            tier.label = labelInput.value;
+            autoResizeTextarea();
+            saveState();
+          });
+
+          labelCell.appendChild(labelInput);
+          row.appendChild(labelCell);
+
+          // Items Drop Zone (with target button on right side)
+          const itemsZone = document.createElement("div");
+          itemsZone.className = "tier-items";
+          tier.items.forEach((item, idx) => {
+            itemsZone.appendChild(createItemElement(item, tier.id, idx));
+          });
+
+          const targetBtn = document.createElement("button");
+          targetBtn.type = "button";
+          targetBtn.className = `icon-btn tier-target-btn${isTarget ? " active-target" : ""}`;
+          targetBtn.title = isTarget ? "Currently receiving Ctrl+V pastes" : "Set as Ctrl+V paste target";
+          targetBtn.appendChild(createLucideIcon("crosshair"));
+          targetBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            state.pasteTargetId = state.pasteTargetId === tier.id ? "pool" : tier.id;
+            saveState();
+            render();
+            showToast(`Ctrl+V pastes now go to ${getTargetName(state.pasteTargetId)}`);
+          });
+          itemsZone.appendChild(targetBtn);
+
+          attachDropZone(itemsZone, tier.id);
+          row.appendChild(itemsZone);
+
+          // Right-side Tier Actions: vertical stack (Up, Down, Delete) + optional Color button alone on the right
+          const actions = document.createElement("div");
+          actions.className = "tier-actions";
+
+          const actionStack = document.createElement("div");
+          actionStack.className = "tier-actions-stack";
+
+          const upBtn = document.createElement("button");
+          upBtn.type = "button";
+          upBtn.className = "icon-btn";
+          upBtn.title = "Move tier up";
+          upBtn.appendChild(createLucideIcon("chevron-up"));
+          upBtn.disabled = tierIdx === 0;
+          upBtn.addEventListener("click", () => {
+            if (tierIdx === 0) return;
+            [state.tiers[tierIdx - 1], state.tiers[tierIdx]] = [state.tiers[tierIdx], state.tiers[tierIdx - 1]];
+            saveState();
+            render();
+          });
+
+          const downBtn = document.createElement("button");
+          downBtn.type = "button";
+          downBtn.className = "icon-btn";
+          downBtn.title = "Move tier down";
+          downBtn.appendChild(createLucideIcon("chevron-down"));
+          downBtn.disabled = tierIdx === state.tiers.length - 1;
+          downBtn.addEventListener("click", () => {
+            if (tierIdx === state.tiers.length - 1) return;
+            [state.tiers[tierIdx + 1], state.tiers[tierIdx]] = [state.tiers[tierIdx], state.tiers[tierIdx + 1]];
+            saveState();
+            render();
+          });
+
+          const delTierBtn = document.createElement("button");
+          delTierBtn.type = "button";
+          delTierBtn.className = "icon-btn delete";
+          delTierBtn.title = "Delete tier (moves items to pool)";
+          delTierBtn.appendChild(createLucideIcon("trash-2"));
+          delTierBtn.addEventListener("click", () => {
+            if (state.tiers.length <= 1) {
+              showToast("You need at least one tier.", true);
+              return;
+            }
+            const removed = state.tiers.splice(tierIdx, 1)[0];
+            if (removed.items.length > 0) {
+              state.pool.push(...removed.items);
+            }
+            if (state.pasteTargetId === removed.id) {
+              state.pasteTargetId = "pool";
+            }
+            saveState();
+            render();
+          });
+
+          actionStack.append(upBtn, downBtn, delTierBtn);
+          actions.appendChild(actionStack);
+
+          if (isCustomTemplate) {
+            const colorBtn = document.createElement("button");
+            colorBtn.type = "button";
+            colorBtn.className = "icon-btn color-btn";
+            colorBtn.title = "Change tier color";
+            colorBtn.style.boxShadow = `inset 0 -2px 0 ${tier.color}`;
+            colorBtn.appendChild(createLucideIcon("palette"));
+            colorBtn.addEventListener("click", (e) => {
+              e.stopPropagation();
+              openColorPopover(tier.id, colorBtn);
+            });
+            actions.appendChild(colorBtn);
+          }
+
+          row.appendChild(actions);
+          tierBoardEl.appendChild(row);
+        });
+
+        // Render Pool
+        const isPoolTarget = state.pasteTargetId === "pool";
+        poolSectionEl.classList.toggle("is-paste-target", isPoolTarget);
+        poolTargetLabel.textContent = isPoolTarget ? "Paste Target: Active" : "Set Paste Target";
+        poolTargetBtn.classList.toggle("btn-primary", isPoolTarget);
+
+        poolCountEl.textContent = `(${state.pool.length})`;
+        poolItemsEl.innerHTML = "";
+        if (state.pool.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "pool-empty-state";
+          empty.innerHTML = `
+            <strong>Press Ctrl+V (or Cmd+V) anywhere to paste an image!</strong>
+            <span>Works with screenshots, copied web images, or drag-and-drop files from your device.</span>
+          `;
+          poolItemsEl.appendChild(empty);
+        } else {
+          state.pool.forEach((item, idx) => {
+            poolItemsEl.appendChild(createItemElement(item, "pool", idx));
+          });
+        }
+
+        refreshIcons();
+      }
+
+      attachDropZone(poolItemsEl, "pool");
+
+      // Controls Listeners
+      boardTitleEl.addEventListener("input", () => {
+        state.title = boardTitleEl.value;
+        saveState();
+      });
+
+      colorTemplateSelect.addEventListener("change", () => {
+        const key = colorTemplateSelect.value;
+        state.colorTemplate = key;
+        const palette = COLOR_TEMPLATES[key];
+        if (palette) {
+          state.tiers.forEach((tier, idx) => {
+            tier.color = palette[idx % palette.length];
+          });
+          const label = colorTemplateSelect.options[colorTemplateSelect.selectedIndex].text;
+          showToast(`Applied "${label}" color template!`);
+        } else {
+          showToast("Custom color mode enabled — use the palette icon on any tier");
+        }
+        saveState();
+        render();
+      });
+
+      imageFitSelect.addEventListener("change", () => {
+        state.imageFit = imageFitSelect.value;
+        saveState();
+        render();
+      });
+
+      itemSizeRange.addEventListener("input", () => {
+        state.itemSize = Number(itemSizeRange.value);
+        saveState();
+        document.documentElement.style.setProperty("--item-size", `${state.itemSize}px`);
+        itemSizeValue.textContent = `${state.itemSize}px`;
+      });
+
+      poolTargetBtn.addEventListener("click", () => {
+        state.pasteTargetId = "pool";
+        saveState();
+        render();
+        showToast("Ctrl+V pastes now go to Image Pool");
+      });
+
+      document.getElementById("addTierBtn").addEventListener("click", () => {
+        const palette = COLOR_TEMPLATES[state.colorTemplate] || COLOR_TEMPLATES.classic;
+        const color = palette[state.tiers.length % palette.length];
+        state.tiers.push({
+          id: uid("tier"),
+          label: "New",
+          color,
+          items: [],
+        });
+        saveState();
+        render();
+      });
+
+      document.getElementById("browseFilesBtn").addEventListener("click", () => fileInput.click());
+      fileInput.addEventListener("change", async () => {
+        if (fileInput.files && fileInput.files.length > 0) {
+          await handleDroppedFiles(fileInput.files, "pool");
+          fileInput.value = "";
+        }
+      });
+
+      document.getElementById("clearPoolBtn").addEventListener("click", () => {
+        if (state.pool.length === 0) return;
+        if (confirm("Remove all unranked images from the pool?")) {
+          state.pool = [];
+          saveState();
+          render();
+        }
+      });
+
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        if (confirm("Reset the entire tier list and remove all images?")) {
+          state = cloneDefaults();
+          saveState();
+          render();
+          showToast("Tier list reset");
+        }
+      });
+
+      // Native HTML5 Canvas PNG Exporter
+      function loadImageForCanvas(src) {
+        return new Promise((resolve) => {
+          const img = new Image();
+          if (!src.startsWith("data:")) {
+            img.crossOrigin = "anonymous";
+          }
+          img.onload = () => resolve(img);
+          img.onerror = () => resolve(null);
+          img.src = src;
+        });
+      }
+
+      function wrapLines(ctx, text, maxWidth) {
+        const paragraphs = String(text || "").split("\n");
+        const lines = [];
+        for (const p of paragraphs) {
+          const words = p.split(" ");
+          let current = "";
+          for (const word of words) {
+            const test = current ? `${current} ${word}` : word;
+            if (ctx.measureText(test).width > maxWidth && current) {
+              lines.push(current);
+              current = word;
+            } else {
+              current = test;
+            }
+          }
+          lines.push(current);
+        }
+        return lines;
+      }
+
+      async function renderTierListToCanvas() {
+        const width = 1200;
+        const labelColW = 140;
+        const pad = 10;
+        const gap = 8;
+        const thumbSize = 112;
+        const contentW = width - labelColW - pad * 2;
+        const perRow = Math.max(1, Math.floor((contentW + gap) / (thumbSize + gap)));
+        const titleHeight = state.title.trim() ? 66 : 0;
+
+        const loadedImages = new Map();
+        const allSrcs = new Set();
+        state.tiers.forEach((t) => t.items.forEach((i) => allSrcs.add(i.src)));
+        await Promise.all(
+          Array.from(allSrcs).map(async (src) => {
+            loadedImages.set(src, await loadImageForCanvas(src));
+          })
+        );
+
+        const rowLayouts = state.tiers.map((tier) => {
+          const rows = Math.max(1, Math.ceil(tier.items.length / perRow));
+          const h = Math.max(thumbSize + pad * 2, rows * thumbSize + (rows - 1) * gap + pad * 2);
+          return {tier, height: h};
+        });
+
+        const totalHeight = titleHeight + rowLayouts.reduce((sum, r) => sum + r.height, 0);
+
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = totalHeight;
+        const ctx = canvas.getContext("2d");
+
+        ctx.fillStyle = "#16161c";
+        ctx.fillRect(0, 0, width, totalHeight);
+
+        if (titleHeight > 0) {
+          ctx.fillStyle = "#f3f4f6";
+          ctx.font = "bold 28px Inter, -apple-system, BlinkMacSystemFont, sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(state.title.trim(), width / 2, titleHeight / 2);
+        }
+
+        let y = titleHeight;
+        for (const {tier, height} of rowLayouts) {
+          ctx.fillStyle = tier.color;
+          ctx.fillRect(0, y, labelColW, height);
+
+          ctx.fillStyle = getContrastColor(tier.color);
+          ctx.font = "bold 22px Inter, -apple-system, BlinkMacSystemFont, sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          const lines = wrapLines(ctx, tier.label, labelColW - 18);
+          const lineH = 26;
+          const startTextY = y + height / 2 - ((lines.length - 1) * lineH) / 2;
+          lines.forEach((line, idx) => {
+            ctx.fillText(line, labelColW / 2, startTextY + idx * lineH);
+          });
+
+          ctx.fillStyle = "#1b1b22";
+          ctx.fillRect(labelColW, y, width - labelColW, height);
+
+          tier.items.forEach((item, idx) => {
+            const col = idx % perRow;
+            const row = Math.floor(idx / perRow);
+            const ix = labelColW + pad + col * (thumbSize + gap);
+            const iy = y + pad + row * (thumbSize + gap);
+
+            ctx.fillStyle = "#101014";
+            ctx.fillRect(ix, iy, thumbSize, thumbSize);
+
+            const img = loadedImages.get(item.src);
+            if (img) {
+              ctx.save();
+              ctx.beginPath();
+              ctx.rect(ix, iy, thumbSize, thumbSize);
+              ctx.clip();
+
+              if (state.imageFit === "contain") {
+                const scale = Math.min(thumbSize / img.width, thumbSize / img.height);
+                const dw = img.width * scale;
+                const dh = img.height * scale;
+                ctx.drawImage(img, ix + (thumbSize - dw) / 2, iy + (thumbSize - dh) / 2, dw, dh);
+              } else {
+                const scale = Math.max(thumbSize / img.width, thumbSize / img.height);
+                const dw = img.width * scale;
+                const dh = img.height * scale;
+                ctx.drawImage(img, ix + (thumbSize - dw) / 2, iy + (thumbSize - dh) / 2, dw, dh);
+              }
+              ctx.restore();
+            }
+          });
+
+          ctx.fillStyle = "#32323f";
+          ctx.fillRect(0, y + height - 1, width, 1);
+
+          y += height;
+        }
+
+        return canvas;
+      }
+
+      document.getElementById("downloadPngBtn").addEventListener("click", async () => {
+        try {
+          const canvas = await renderTierListToCanvas();
+          canvas.toBlob((blob) => {
+            if (!blob) {
+              showToast("Could not export PNG (external CORS image blocked).", true);
+              return;
+            }
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            const safeName = (state.title || "tier-list").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+            a.download = `${safeName}.png`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast("Downloaded PNG!");
+          }, "image/png");
+        } catch {
+          showToast("Export failed due to an external image's CORS restriction.", true);
+        }
+      });
+
+      document.getElementById("copyImageBtn").addEventListener("click", async () => {
+        if (!navigator.clipboard || !window.ClipboardItem) {
+          showToast("Clipboard image copy requires HTTPS or localhost. Use Download PNG instead!", true);
+          return;
+        }
+        try {
+          const canvas = await renderTierListToCanvas();
+          const blob = await new Promise((res) => canvas.toBlob(res, "image/png"));
+          if (!blob) throw new Error("Blob failed");
+          await navigator.clipboard.write([new ClipboardItem({"image/png": blob})]);
+          showToast("Tier list PNG copied to clipboard!");
+        } catch {
+          showToast("Could not copy image to clipboard. Try Download PNG instead!", true);
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+
+</html>
